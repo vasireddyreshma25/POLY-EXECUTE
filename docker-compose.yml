@@ -1,0 +1,14 @@
+services:
+  poly-execute:
+    build: .
+    container_name: poly-execute-app
+    ports:
+      - "8080:8080"
+    environment:
+      - POLYEXECUTE_EXECUTION_MODE=SANDBOXED_LOCAL
+      - SPRING_DATASOURCE_URL=jdbc:h2:file:/app/data/polyexecute;DB_CLOSE_ON_EXIT=FALSE;AUTO_RECONNECT=TRUE
+    volumes:
+      - poly_execute_data:/app/data
+
+volumes:
+  poly_execute_data:
